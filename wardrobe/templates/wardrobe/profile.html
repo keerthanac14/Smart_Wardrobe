@@ -1,0 +1,604 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Smart Wardrobe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f1eb;
+            color: #302a27;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 76px;
+            background: #191715;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8%;
+        }
+
+        .logo {
+            color: #f7f1eb;
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #e98268;
+        }
+
+        /* MAIN SECTION */
+
+        .main {
+            max-width: 1100px;
+            margin: 65px auto;
+            padding: 20px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .page-heading h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #81766f;
+            font-size: 14px;
+        }
+
+        /* PROFILE CARD */
+
+        .profile-card {
+            background: white;
+            max-width: 750px;
+            margin: auto;
+            border-radius: 20px;
+            padding: 45px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 35px;
+            box-shadow: 0 6px 22px #35251d12;
+            animation: fadeUp 0.8s ease;
+        }
+
+        /* AVATAR */
+
+        .avatar-section {
+            text-align: center;
+        }
+
+        .avatar {
+            width: 210px;
+            height: 210px;
+            margin: auto;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #f7f1eb;
+            border: 5px solid #e98268;
+            box-shadow: 0 8px 25px #35251d18;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .avatar svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .profile-pic {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #e98268;
+            box-shadow: 0 8px 25px #35251d18;
+        }
+
+        .avatar-section h3 {
+            font-family: 'Playfair Display', serif;
+            margin-top: 20px;
+            font-size: 22px;
+        }
+
+        .avatar-section p {
+            color: #81766f;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        /* FORM SECTION */
+
+        .form-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .welcome {
+            color: #81766f;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .upload-label {
+            font-size: 13px;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            background: #f7f1eb;
+            border: 1px solid #e8ddd4;
+            border-radius: 9px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+        }
+
+        .help-text {
+            color: #81766f;
+            font-size: 11px;
+            margin-top: 10px;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(
+                135deg,
+                #e98268,
+                #d96d59
+            );
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 17px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px #e9826850;
+        }
+
+        .remove-btn {
+            background: #191715;
+            margin-left: 5px;
+        }
+
+        .remove-btn:hover {
+            background: #423a35;
+        }
+
+        .errorlist {
+            color: #c0392b;
+            list-style: none;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #191715;
+            color: #f7f1eb;
+            text-align: center;
+            padding: 22px;
+            font-size: 12px;
+            margin-top: 60px;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes float {
+
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 650px) {
+
+            .profile-card {
+                grid-template-columns: 1fr;
+                padding: 30px 20px;
+                text-align: center;
+            }
+
+            .page-heading h1 {
+                font-size: 30px;
+            }
+
+            .navbar {
+                padding: 0 5%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <a href="{% url 'home' %}" class="logo">
+            Smart Wardrobe.
+        </a>
+
+        <a href="{% url 'home' %}" class="nav-link">
+            Back to Home →
+        </a>
+
+    </nav>
+
+
+    <!-- PROFILE PAGE -->
+
+    <main class="main">
+
+        <div class="page-heading">
+
+            <h1>My Profile</h1>
+
+            <p>
+                Your personal space in your fashion wardrobe.
+            </p>
+
+        </div>
+
+
+        <div class="profile-card">
+
+            <!-- AVATAR SECTION -->
+
+            <div class="avatar-section">
+
+                {% if profile.profile_image %}
+
+                    <img
+                        src="{{ profile.profile_image.url }}"
+                        class="profile-pic"
+                        alt="Profile Picture"
+                    >
+
+                {% else %}
+
+                    <!-- ANIME GIRL DEFAULT AVATAR -->
+
+                    <div class="avatar">
+
+                        <svg viewBox="0 0 200 200"
+                             xmlns="http://www.w3.org/2000/svg">
+
+                            <defs>
+
+                                <linearGradient id="skin"
+                                    x1="0" y1="0" x2="0" y2="1">
+
+                                    <stop offset="0%"
+                                        stop-color="#ffe0c9"/>
+
+                                    <stop offset="100%"
+                                        stop-color="#eeb99d"/>
+
+                                </linearGradient>
+
+                                <linearGradient id="hair"
+                                    x1="0" y1="0" x2="1" y2="1">
+
+                                    <stop offset="0%"
+                                        stop-color="#79503b"/>
+
+                                    <stop offset="100%"
+                                        stop-color="#35251f"/>
+
+                                </linearGradient>
+
+                            </defs>
+
+                            <!-- BACKGROUND -->
+
+                            <circle cx="100" cy="100"
+                                r="100" fill="#f2dfd2"/>
+
+                            <circle cx="100" cy="100"
+                                r="85" fill="#ead0c0"/>
+
+                            <!-- HAIR BACK -->
+
+                            <path d="M35 105
+                                C18 30 62 5 105 12
+                                C165 10 184 60 164 145
+                                L150 200 H45
+                                C25 165 20 130 35 105Z"
+                                fill="url(#hair)"/>
+
+                            <!-- NECK -->
+
+                            <rect x="82" y="125"
+                                width="36" height="40"
+                                rx="12" fill="url(#skin)"/>
+
+                            <!-- BODY / OUTFIT -->
+
+                            <path d="M35 200
+                                Q43 150 80 150
+                                L100 166
+                                L120 150
+                                Q157 150 165 200Z"
+                                fill="#e98268"/>
+
+                            <path d="M78 151
+                                L100 178
+                                L122 151
+                                L115 200
+                                H85Z"
+                                fill="#f7f1eb"/>
+
+                            <!-- FACE -->
+
+                            <ellipse cx="100" cy="92"
+                                rx="51" ry="61"
+                                fill="url(#skin)"/>
+
+                            <!-- HAIR TOP -->
+
+                            <path d="M48 83
+                                C38 25 90 5 130 29
+                                C164 44 158 76 151 94
+                                C142 62 125 48 108 44
+                                C85 63 65 64 48 83Z"
+                                fill="url(#hair)"/>
+
+                            <!-- SIDE HAIR -->
+
+                            <path d="M51 68
+                                Q28 110 45 166
+                                L58 178
+                                Q48 120 67 82Z"
+                                fill="#493026"/>
+
+                            <path d="M147 68
+                                Q172 110 155 166
+                                L142 178
+                                Q152 120 133 82Z"
+                                fill="#493026"/>
+
+                            <!-- BANGS -->
+
+                            <path d="M49 68
+                                Q76 15 105 45
+                                Q129 22 151 66
+                                Q126 52 111 61
+                                Q85 45 66 75Z"
+                                fill="#68432f"/>
+
+                            <!-- EYEBROWS -->
+
+                            <path d="M67 82 Q78 75 87 82"
+                                stroke="#57372d"
+                                stroke-width="3"
+                                fill="none"
+                                stroke-linecap="round"/>
+
+                            <path d="M113 82 Q123 75 134 82"
+                                stroke="#57372d"
+                                stroke-width="3"
+                                fill="none"
+                                stroke-linecap="round"/>
+
+                            <!-- ANIME EYES -->
+
+                            <ellipse cx="78" cy="96"
+                                rx="12" ry="17"
+                                fill="#fff"/>
+
+                            <ellipse cx="122" cy="96"
+                                rx="12" ry="17"
+                                fill="#fff"/>
+
+                            <ellipse cx="80" cy="98"
+                                rx="8" ry="12"
+                                fill="#754c48"/>
+
+                            <ellipse cx="120" cy="98"
+                                rx="8" ry="12"
+                                fill="#754c48"/>
+
+                            <ellipse cx="82" cy="95"
+                                rx="4" ry="7"
+                                fill="#251b1a"/>
+
+                            <ellipse cx="118" cy="95"
+                                rx="4" ry="7"
+                                fill="#251b1a"/>
+
+                            <circle cx="83" cy="91"
+                                r="3" fill="white"/>
+
+                            <circle cx="119" cy="91"
+                                r="3" fill="white"/>
+
+                            <!-- CHEEKS -->
+
+                            <ellipse cx="60" cy="117"
+                                rx="11" ry="5"
+                                fill="#e98268" opacity=".5"/>
+
+                            <ellipse cx="140" cy="117"
+                                rx="11" ry="5"
+                                fill="#e98268" opacity=".5"/>
+
+                            <!-- SMILE -->
+
+                            <path d="M89 126
+                                Q100 137 111 126"
+                                stroke="#a65c58"
+                                stroke-width="2.5"
+                                fill="none"
+                                stroke-linecap="round"/>
+
+                            <!-- HAIR ACCESSORY -->
+
+                            <circle cx="143" cy="54"
+                                r="10" fill="#e98268"/>
+
+                            <circle cx="143" cy="54"
+                                r="4" fill="#f7f1eb"/>
+
+                        </svg>
+
+                    </div>
+
+                {% endif %}
+
+                <h3>{{ request.user.username }}</h3>
+
+                <p>Fashion begins with you ♡</p>
+
+            </div>
+
+
+            <!-- UPLOAD SECTION -->
+
+            <div class="form-section">
+
+                <h2>Profile Settings</h2>
+
+                <p class="welcome">
+                    Update your profile picture and
+                    personalise your wardrobe.
+                </p>
+
+                <form method="POST"
+                      enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+                    <label class="upload-label">
+                        Choose your profile picture
+                    </label>
+
+                    {{ form.profile_image }}
+
+                    {{ form.profile_image.errors }}
+
+                    <p class="help-text">
+                        JPG, JPEG or PNG | Maximum 2 MB
+                    </p>
+
+                    <button type="submit" class="btn">
+                        Upload / Update Image
+                    </button>
+
+                </form>
+
+
+                {% if profile.profile_image %}
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            name="remove_image"
+                            value="yes"
+                            class="btn remove-btn">
+
+                            Remove Picture
+
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        © 2026 Smart Wardrobe.
+        Designed with style and simplicity.
+
+    </footer>
+
+</body>
+
+</html>

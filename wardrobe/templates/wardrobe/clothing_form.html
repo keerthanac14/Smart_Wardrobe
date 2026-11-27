@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ title }} | Smart Wardrobe</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* BASIC SETTINGS */
+
+        :root {
+            --dark: #211b20;
+            --cream: #fff8f2;
+            --pink: #ed8b9b;
+            --coral: #ed8068;
+            --text: #332a30;
+            --muted: #897d83;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background:
+                radial-gradient(circle at 10% 15%, #f7dce3, transparent 35%),
+                radial-gradient(circle at 90% 85%, #eadcf2, transparent 35%),
+                var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+
+        /* NAVIGATION BAR */
+
+        .navbar {
+            min-height: 78px;
+            padding: 0 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--dark);
+            box-shadow: 0 5px 25px #211b2030;
+        }
+
+        .logo {
+            color: white;
+            font: 700 27px "Playfair Display";
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--pink);
+        }
+
+        .nav-link {
+            color: #f8e9ed;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--pink);
+            transform: translateX(-4px);
+        }
+
+
+        /* PAGE INTRODUCTION */
+
+        .page-heading {
+            text-align: center;
+            padding: 50px 20px 25px;
+        }
+
+        .tag {
+            color: #d47778;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        .page-heading h1 {
+            font: 700 clamp(35px, 5vw, 48px) "Playfair Display";
+            color: var(--dark);
+        }
+
+        .page-heading h1 span {
+            color: #df8193;
+            font-style: italic;
+        }
+
+        .page-heading p {
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+
+        /* FORM CONTAINER */
+
+        .container {
+            width: 90%;
+            max-width: 620px;
+            margin: 20px auto 75px;
+            padding: 38px;
+            background: #ffffffed;
+            border: 1px solid #ffffff;
+            border-radius: 25px;
+            box-shadow: 0 15px 45px #62465020;
+            animation: slideUp 0.7s ease;
+            transition: 0.3s;
+        }
+
+        .container:hover {
+            box-shadow: 0 22px 55px #62465030;
+        }
+
+        .form-heading {
+            font: 600 25px "Playfair Display";
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .form-description {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 28px;
+            line-height: 1.7;
+        }
+
+
+        /* FORM FIELDS */
+
+        .field {
+            margin-bottom: 22px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 9px;
+            color: #55434d;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #ead6dc;
+            border-radius: 12px;
+            background: #fffafb;
+            color: var(--text);
+            outline: none;
+            font: 14px "DM Sans";
+            transition: 0.3s;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: var(--pink);
+            background: white;
+            box-shadow: 0 0 0 5px #ed8b9b25;
+            transform: translateY(-2px);
+        }
+
+        .field input:hover,
+        .field select:hover,
+        .field textarea:hover {
+            border-color: #e7a1af;
+        }
+
+        .field textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .field input::placeholder,
+        .field textarea::placeholder {
+            color: #b8a9ae;
+        }
+
+
+        /* HELP TEXT */
+
+        .field .helptext {
+            display: block;
+            margin-top: 7px;
+            color: #9b8b91;
+            font-size: 11px;
+        }
+
+
+        /* ERROR MESSAGES */
+
+        .error {
+            margin-top: 7px;
+            color: #c04455;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .form-errors {
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            background: #fff0f0;
+            color: #bd414d;
+            font-size: 13px;
+        }
+
+
+        /* BUTTONS */
+
+        .actions {
+            display: flex;
+            gap: 13px;
+            margin-top: 30px;
+        }
+
+        .save-btn,
+        .cancel-btn {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 30px;
+            text-align: center;
+            text-decoration: none;
+            font: 700 13px "DM Sans";
+            cursor: pointer;
+            transition: 0.35s;
+        }
+
+        .save-btn {
+            background: linear-gradient(120deg, #f3a0a9, #ed8068);
+            color: white;
+            box-shadow: 0 7px 20px #ed806850;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 13px 28px #ed806880;
+        }
+
+        .cancel-btn {
+            background: #f3e9ec;
+            color: #795b68;
+        }
+
+        .cancel-btn:hover {
+            background: var(--dark);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            padding: 30px 7%;
+            background: var(--dark);
+            color: #eadde2;
+            text-align: center;
+        }
+
+        footer p {
+            color: #b9aab2;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+
+        /* ANIMATION */
+
+        @keyframes slideUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* MOBILE VIEW */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .page-heading {
+                padding-top: 40px;
+            }
+
+            .container {
+                padding: 25px 20px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <a href="{% url 'home' %}" class="logo">
+            Smart <span>Wardrobe.</span>
+        </a>
+
+        <a href="{% url 'clothing_list' %}" class="nav-link">
+            ← Back to My Wardrobe
+        </a>
+
+    </nav>
+
+
+    <!-- PAGE HEADING -->
+
+    <section class="page-heading">
+
+        <div class="tag">
+            ✦ STYLE STARTS HERE ✦
+        </div>
+
+        <h1>
+            Add Your
+            <span>Favourite Pieces.</span>
+        </h1>
+
+        <p>
+            Every beautiful outfit begins with an organized wardrobe.
+        </p>
+
+    </section>
+
+
+    <!-- CLOTHING FORM -->
+
+    <main class="container">
+
+        <h2 class="form-heading">
+            {{ title }}
+        </h2>
+
+        <p class="form-description">
+            Enter your clothing details below and keep your collection
+            beautifully organized.
+        </p>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <!-- GENERAL FORM ERRORS -->
+
+            {% if form.non_field_errors %}
+
+                <div class="form-errors">
+
+                    {{ form.non_field_errors }}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- DYNAMIC FORM FIELDS -->
+
+            {% for field in form %}
+
+                <div class="field">
+
+                    {{ field.label_tag }}
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+
+                        <small class="helptext">
+                            {{ field.help_text }}
+                        </small>
+
+                    {% endif %}
+
+
+                    <!-- FIELD ERRORS -->
+
+                    {% for error in field.errors %}
+
+                        <p class="error">
+                            {{ error }}
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+
+            <!-- FORM BUTTONS -->
+
+            <div class="actions">
+
+                <button type="submit" class="save-btn">
+                    ♡ Save Clothing
+                </button>
+
+                <a
+                    href="{% url 'clothing_list' %}"
+                    class="cancel-btn"
+                >
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            Smart Wardrobe. Organize your clothes.
+            Discover your style. ♥
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

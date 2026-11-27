@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Smart Wardrobe</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f5efe8;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 600px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px #30241d20;
+        }
+
+        .login-image {
+            background:
+                linear-gradient(0deg, #171615b8, #17161520),
+                url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            padding: 50px;
+            color: white;
+        }
+
+        .image-text h1 {
+            font-family: "Playfair Display", serif;
+            font-size: 48px;
+            line-height: 1.15;
+            margin-bottom: 15px;
+        }
+
+        .image-text p {
+            line-height: 1.8;
+            color: #f3e9e3;
+        }
+
+        .login-content {
+            padding: 65px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand {
+            color: #171615;
+            text-decoration: none;
+            font-family: "Playfair Display", serif;
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 55px;
+        }
+
+        .brand span {
+            color: #e58268;
+        }
+
+        .eyebrow {
+            color: #bd755e;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 11px;
+            margin-bottom: 13px;
+        }
+
+        h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 38px;
+            color: #302c29;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #85807d;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        form p {
+            margin-bottom: 18px;
+        }
+
+        form label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #403832;
+        }
+
+        form input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #e2d8d0;
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            background: #fffdfb;
+        }
+
+        form input:focus {
+            border-color: #e58268;
+            box-shadow: 0 0 0 3px #e582681c;
+        }
+
+        .errorlist {
+            color: #bd3e3e;
+            font-size: 12px;
+            list-style: none;
+            margin-top: 5px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #ed987d, #df7055);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 8px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px #e5826850;
+        }
+
+        .register-link {
+            text-align: center;
+            color: #85807d;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        .register-link a {
+            color: #c96e55;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #85807d;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .back-link:hover,
+        .register-link a:hover {
+            color: #e58268;
+        }
+
+        @media(max-width: 750px) {
+            .login-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .login-image {
+                min-height: 220px;
+                padding: 30px;
+            }
+
+            .image-text h1 {
+                font-size: 34px;
+            }
+
+            .login-content {
+                padding: 40px 28px;
+            }
+
+            .brand {
+                margin-bottom: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-wrapper">
+
+    <div class="login-image">
+        <div class="image-text">
+            <h1>Discover<br>Your Style.</h1>
+            <p>Every outfit has a story. Let's make yours unforgettable.</p>
+        </div>
+    </div>
+
+    <div class="login-content">
+
+        <a href="{% url 'home' %}" class="brand">
+            Smart <span>Wardrobe.</span>
+        </a>
+
+        <p class="eyebrow">Your personal fashion space</p>
+
+        <h2>Welcome Back!</h2>
+
+        <p class="subtitle">
+            Sign in to explore your wardrobe.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="login-btn">
+                Login to My Wardrobe →
+            </button>
+        </form>
+
+        <p class="register-link">
+            Don't have an account?
+            <a href="{% url 'signup' %}">Create Account</a>
+        </p>
+
+        <a href="{% url 'home' %}" class="back-link">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

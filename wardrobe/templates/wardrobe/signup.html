@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Smart Wardrobe</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f5efe8;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .signup-wrapper {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px #30241d20;
+        }
+
+        .signup-image {
+            background:
+                linear-gradient(0deg, #171615b8, #17161520),
+                url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            padding: 50px;
+            color: white;
+        }
+
+        .image-text h1 {
+            font-family: "Playfair Display", serif;
+            font-size: 47px;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .image-text p {
+            line-height: 1.8;
+            color: #f3e9e3;
+        }
+
+        .signup-content {
+            padding: 45px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand {
+            font-family: "Playfair Display", serif;
+            font-size: 26px;
+            font-weight: bold;
+            color: #171615;
+            text-decoration: none;
+            margin-bottom: 35px;
+        }
+
+        .brand span {
+            color: #e58268;
+        }
+
+        .eyebrow {
+            color: #bd755e;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 36px;
+            color: #302c29;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #85807d;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        form p {
+            margin-bottom: 13px;
+        }
+
+        form label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 7px;
+            color: #403832;
+        }
+
+        form input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #e2d8d0;
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            background: #fffdfb;
+        }
+
+        form input:focus {
+            border-color: #e58268;
+            box-shadow: 0 0 0 3px #e582681c;
+        }
+
+        .helptext {
+            display: block;
+            color: #85807d;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .errorlist {
+            color: #bd3e3e;
+            font-size: 12px;
+            list-style: none;
+            margin-top: 5px;
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #ed987d, #df7055);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 8px;
+        }
+
+        .signup-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px #e5826850;
+        }
+
+        .login-link {
+            text-align: center;
+            color: #85807d;
+            font-size: 13px;
+            margin-top: 23px;
+        }
+
+        .login-link a {
+            color: #c96e55;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        @media(max-width: 750px) {
+            .signup-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .signup-image {
+                min-height: 200px;
+                padding: 30px;
+            }
+
+            .image-text h1 {
+                font-size: 32px;
+            }
+
+            .signup-content {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="signup-wrapper">
+
+    <div class="signup-image">
+        <div class="image-text">
+            <h1>Your Style.<br>Your Story.</h1>
+            <p>Create your personal wardrobe and make every outfit count.</p>
+        </div>
+    </div>
+
+    <div class="signup-content">
+
+        <a href="{% url 'home' %}" class="brand">
+            Smart <span>Wardrobe.</span>
+        </a>
+
+        <p class="eyebrow">Join our fashion space</p>
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+            Start organizing your personal wardrobe today.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="signup-btn">
+                Create My Account →
+            </button>
+        </form>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Delete Clothing | Smart Wardrobe</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* BASIC SETTINGS */
+
+        :root {
+            --dark: #211b20;
+            --cream: #fff8f2;
+            --pink: #ed8b9b;
+            --coral: #ed8068;
+            --text: #332a30;
+            --muted: #897d83;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "DM Sans", sans-serif;
+            background:
+                radial-gradient(circle at 10% 15%, #f7dce3, transparent 35%),
+                radial-gradient(circle at 90% 85%, #eadcf2, transparent 35%),
+                var(--cream);
+            color: var(--text);
+        }
+
+
+        /* NAVIGATION BAR */
+
+        .navbar {
+            min-height: 78px;
+            padding: 0 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--dark);
+            box-shadow: 0 5px 25px #211b2030;
+        }
+
+        .logo {
+            color: white;
+            font: 700 27px "Playfair Display";
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--pink);
+        }
+
+        .nav-link {
+            color: #f8e9ed;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--pink);
+            transform: translateX(-4px);
+        }
+
+
+        /* MAIN CONTAINER */
+
+        .container {
+            width: 90%;
+            max-width: 520px;
+            margin: 100px auto;
+            padding: 45px 35px;
+            text-align: center;
+            background: #ffffffed;
+            border: 1px solid white;
+            border-radius: 25px;
+            box-shadow: 0 15px 45px #62465020;
+            animation: slideUp 0.7s ease;
+            transition: 0.35s;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 55px #62465030;
+        }
+
+
+        /* WARNING ICON */
+
+        .warning-icon {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 25px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #fff0ef;
+            color: #d85c60;
+            font-size: 38px;
+            box-shadow: 0 7px 20px #d85c6020;
+            animation: pulse 2s infinite;
+        }
+
+
+        /* HEADING */
+
+        .container h1 {
+            font: 700 34px "Playfair Display";
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .container h1 span {
+            color: #d85c60;
+        }
+
+        .description {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        .clothing-name {
+            display: inline-block;
+            padding: 12px 20px;
+            margin-bottom: 28px;
+            border-radius: 12px;
+            background: #fce9ed;
+            color: #a94f6b;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .warning-text {
+            color: #b45b62;
+            font-size: 12px;
+            margin-bottom: 28px;
+        }
+
+
+        /* ACTION BUTTONS */
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 13px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 18px;
+            border: none;
+            border-radius: 30px;
+            text-align: center;
+            text-decoration: none;
+            font: 700 13px "DM Sans";
+            cursor: pointer;
+            transition: 0.35s;
+        }
+
+        .delete-btn {
+            background: linear-gradient(120deg, #e66c75, #c94354);
+            color: white;
+            box-shadow: 0 7px 20px #d85c6050;
+        }
+
+        .delete-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 13px 28px #d85c6080;
+        }
+
+        .cancel-btn {
+            background: #f3e9ec;
+            color: #795b68;
+        }
+
+        .cancel-btn:hover {
+            background: var(--dark);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            padding: 25px 7%;
+            background: var(--dark);
+            color: #b9aab2;
+            text-align: center;
+            font-size: 12px;
+        }
+
+
+        /* ANIMATIONS */
+
+        @keyframes slideUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        @keyframes pulse {
+
+            0% {
+                box-shadow: 0 0 0 0 #d85c6040;
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px #d85c6000;
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 #d85c6000;
+            }
+
+        }
+
+
+        /* MOBILE VIEW */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .container {
+                margin: 65px auto;
+                padding: 35px 22px;
+            }
+
+            .container h1 {
+                font-size: 29px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <a href="{% url 'home' %}" class="logo">
+            Smart <span>Wardrobe.</span>
+        </a>
+
+        <a href="{% url 'clothing_list' %}" class="nav-link">
+            ← Back to My Wardrobe
+        </a>
+
+    </nav>
+
+
+    <!-- DELETE CONFIRMATION -->
+
+    <main class="container">
+
+
+        <!-- WARNING ICON -->
+
+        <div class="warning-icon">
+            !
+        </div>
+
+
+        <!-- HEADING -->
+
+        <h1>
+            Delete <span>Clothing?</span>
+        </h1>
+
+        <p class="description">
+            Are you sure you want to remove this clothing item
+            from your Smart Wardrobe?
+        </p>
+
+
+        <!-- SELECTED CLOTHING -->
+
+        <div class="clothing-name">
+            {{ clothing.name }}
+        </div>
+
+        <p class="warning-text">
+            ⚠ This action cannot be undone.
+        </p>
+
+
+        <!-- CONFIRMATION FORM -->
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="actions">
+
+                <button type="submit" class="btn delete-btn">
+                    ✕ Yes, Delete
+                </button>
+
+                <a
+                    href="{% url 'clothing_list' %}"
+                    class="btn cancel-btn"
+                >
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        Smart Wardrobe. Organize your clothes.
+        Discover your style. ♥
+
+    </footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,7 @@
+
+Django==6.1.2
+Pillow==13.0.0
+gunicorn
+whitenoise
+dj-database-url
+psycopg2-binary
