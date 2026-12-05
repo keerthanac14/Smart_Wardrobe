@@ -12,6 +12,8 @@ from .forms import ProfileForm
 
 from django.core.paginator import Paginator
 
+from django.contrib import messages
+
 def home(request):
     clothes = Clothing.objects.all()
 
@@ -28,7 +30,6 @@ def home(request):
 # READ: Display all clothes
 def clothing_list(request):
 
-    # Get all clothing records
     clothes = Clothing.objects.all().order_by('id')
 
     paginator = Paginator(clothes, 6)
@@ -57,6 +58,7 @@ def clothing_create(request):
 
         if form.is_valid():
             form.save()
+            messages.success(request, "Clothing item added successfully!")
             return redirect("clothing_list")
     else:
         form = ClothingForm()
@@ -77,6 +79,7 @@ def clothing_update(request, pk):
 
         if form.is_valid():
             form.save()
+            messages.success(request, "Clothing item updated successfully!")
             return redirect("clothing_list")
     else:
         form = ClothingForm(instance=clothing)
@@ -94,6 +97,7 @@ def clothing_delete(request, pk):
 
     if request.method == "POST":
         clothing.delete()
+        messages.success(request, "Clothing item deleted successfully!")
         return redirect("clothing_list")
 
     return render(
