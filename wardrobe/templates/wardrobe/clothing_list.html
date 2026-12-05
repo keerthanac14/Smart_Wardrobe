@@ -619,6 +619,20 @@
 
         }
 
+        /* SUCCESS MESSAGES */
+
+        .success-message {
+            background: #e6f5e9;
+            color: #287a42;
+            padding: 15px 22px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #b8e2c1;
+            animation: fadeUp 0.5s ease;
+        }
+
     </style>
 
 </head>
@@ -679,6 +693,15 @@
     <!-- MAIN COLLECTION -->
 
     <main>
+        <!-- SUCCESS NOTIFICATIONS -->
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="success-message">
+                    ✓ {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
 
 
         <!-- HEADING AND ADD BUTTON -->
